@@ -14,7 +14,7 @@ The host's operations directory (default `docs/operations/`, overridable in the 
 - Entry is two-way — delegation from intake's size judgment (L/XL), or the user's direct call. **If the host has an intake skill and it has not run, invoke it first; otherwise proceed from the issue body** (pre-research belongs to intake — do not re-implement it here).
 - This plan stands in for the decomposition brief — item 9 (DP list) is the listing, and the undecided list is the "undecomposed remainder".
 - The plan file is `<operations directory>/<parent issue>/campaign.md` and is **not committed to git** (the host gitignores the operations directory). The canonical sharing is the issue-body mirror (and any status display the host keeps); other sessions and worktrees restore from the issue body — committing would add worktree and integration-branch sync cost on every revision. The DP base is set by the host's orchestration skill (if any); otherwise it is the integration branch or the preceding DP branch. Issue body = this file in full + the `<!-- progress -->` block (§5).
-- **Resolution boundary — campaign goes down to the DP level only.** Even a branch goes only as far as "DP rearrangement, substitution, or scope reduction". Task-level decision points and exception responses belong to opord — going below that duplicates opord and bloats this document.
+- **Resolution boundary — campaign goes down to the DP level only.** Even a branch goes only as far as "DP rearrangement, substitution, or scope reduction". Task-level decision points belong to opord — going below that duplicates opord and bloats this document.
 
 **L execution loop** — this skill owns only the two ends of the loop (planning and evaluation):
 
@@ -23,7 +23,7 @@ flowchart TD
     C[campaign<br/>campaign.md + ledger] --> D{pick next DP}
     D --> DI[DP sub-issue<br/>ledger: started]
     DI --> Q{start eligibility<br/>approval · predecessor DP merged · owned scope}
-    Q --> O[opord<br/>opord-DP.md · start confirmation → approval]
+    Q --> O[opord<br/>opord-DP.md · approval request → approval]
     O --> X[execution<br/>first report = start report]
     X --> I[implement<br/>gap → change directive, appendix D]
     I --> P[pr<br/>PR body = completion report]
@@ -76,7 +76,7 @@ When a DP's PR is created and the completion report arrives (the pr skill invoke
 2. **MOE** — judge whether the effect occurred on the aspect (the LOE intermediate goal) that DP owned, by the item 14 indicators and judgment-data sources — separate from task performance (MOP).
 3. **Assumption validation** — reflect completion report item 5 into the **validation result cell** of campaign.md item 11 as `unverified` / `confirmed` / `broken` + evidence (a status display colors the assumption chip by this value). Handle a broken assumption by the escalation rules (delegation.md) — that table specifies that the planned branch is triggered first. On triggering, reflect it in the ledger **decision table** + post a progress report.
 4. **Residual risks and handling limit** — reflect completion report item 4 into item 12. If a handling-limit indicator trips (review backlog, etc.), propose digesting what is in flight (clearing review and merge waits) instead of starting a new DP.
-5. **Ledger update** — the DP's row in the progress file (§5): status, PR #, notes.
+5. **Ledger update** — the DP's row in the progress file (§5): status, PR #, notes. Parked items the completion report lists in item 3 go into the notes with what each waits on — a merged DP that left something parked is otherwise recorded as plain done.
 6. **Phase exit condition check** — if the item 7 exit condition is met as a state, transition: confirm the next phase's entry condition, activate DPs, redistribute the main effort, update the progress file's current phase, **update the abstract's `Current phase and what remains`** — on transition, post a progress report (`${CLAUDE_PLUGIN_ROOT}/templates/report-periodic.md`) as an issue comment per the posting line at its head. If the exit state is partial or unmet, follow the item 7 sequel path; if a decision point has arrived, trigger that branch instead of the phase transition.
 
    > Extension point: `report-posted` fires here. See `docs/extension-points.md`.
@@ -117,9 +117,9 @@ Reflecting assumptions and risks by editing the campaign.md **body** is a plan r
 
 - Path: `<operations directory>/<parent issue>/campaign-progress.md` — not committed, free to update at any time.
 - Format: a `<!-- progress -->` heading + the current phase line + the waiting line + the DP table `| DP | Status: not started / started / executing / in review / merged / regressed / dropped | Issue # | Branch | Base | PR # | Notes |`. The meaning of `regressed` and `dropped` is defined by campaign.md item 18.
-- **Waiting line** — `Waiting: <what> — <on whom>`, recording what this campaign is currently stopped and waiting for (a controlling-session review request, user approval, on-device confirmation, and so on). `Waiting: none` if empty. Update it when a request goes out or an answer comes in — DP status values alone do not record what is awaited from whom.
+- **Waiting line** — `Waiting: <what> — <on whom>`, recording what this campaign is currently stopped and waiting for (a controlling-session review request, user approval, on-device confirmation, a DP that closed `blocked` with everything left parked, and so on). `Waiting: none` if empty. Update it when a request goes out or an answer comes in — DP status values alone do not record what is awaited from whom.
 - When a decision point arrives or a branch triggers, keep a decision table in the same file — `| Decision point | Status: not reached / reached, undecided / decided | Triggered branch | When | Notes |`. Do not scatter it across the DP table's notes cell (a status display uses this table to color decision-point nodes and route branch lines).
-- Update points: DP start (issue step), PR creation, completion report receipt, merge, regression, regression-restart approval, drop, branch trigger. On every update, **reassemble the issue-body mirror** — body = `campaign.md` in full + the progress file contents, written as the issue body following the host's issue conventions. **Rebuild the body each time by re-reading both files and joining them** — do not cut the existing issue body at `<!-- progress -->` and swap in only the ledger. The same string appears in the prose of campaign.md item 18, so the cut lands there first, and the back half of item 18 and the item 19 history vanish while the mirror looks like it succeeded. Other sessions and worktrees restore state from the issue body.
+- Update points: DP start (issue step), PR creation, completion report receipt, merge, regression, regression-restart approval, drop, branch trigger, and a DP's `blocked` close (the closing session sets the `Waiting:` line — `delegation.md` § Parking). On every update, **reassemble the issue-body mirror** — body = `campaign.md` in full + the progress file contents, written as the issue body following the host's issue conventions. **Rebuild the body each time by re-reading both files and joining them** — do not cut the existing issue body at `<!-- progress -->` and swap in only the ledger. The same string appears in the prose of campaign.md item 18, so the cut lands there first, and the back half of item 18 and the item 19 history vanish while the mirror looks like it succeeded. Other sessions and worktrees restore state from the issue body.
 
   This skill expects the host's issue conventions (the issue body and comment mirror protocol) as input. They are provided by the host project's issue skill (a later stage of this plugin ships a default).
 

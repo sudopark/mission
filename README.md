@@ -8,6 +8,8 @@ The harness splits work by size. A single-PR issue gets a work instruction. Mult
 
 The system derives from military command practice, specifically chain of command and mission command. In a chain of command, each level issues orders to the level below and answers to the level above. Mission command adds three ideas: the commander states the intent and the desired end state, subordinates execute with freedom inside that intent, and they follow a reporting discipline so the commander learns of deviations early.
 
+The user is not assumed to be watching. A work instruction states how long the user will be away, and a decision that comes up meanwhile is parked while the rest of the run goes on, so a plan covers anything from a supervised task to an unattended overnight loop.
+
 Here the commander is the user and the controlling session, and the executors are subordinate sessions. The plans carry the intent and end state, the delegation rules say what an executor may decide alone, and the reports are the points where an executor must check in.
 
 Names such as `opord` (operation order) and `frago` (fragmentary order, here a change directive) keep that origin. All body text in the skills and templates uses plain terms instead.
@@ -42,9 +44,9 @@ Templates live in `templates/` and are referenced by skills as `${CLAUDE_PLUGIN_
 
 | Template | Purpose |
 | --- | --- |
-| `report-confirmation.md` | Start confirmation, posted before approval. |
+| `report-confirmation.md` | Approval request: the four-block summary shown with a plan draft and posted before approval. |
 | `report-backbrief.md` | Start report from a subordinate session when it begins a DP. |
-| `report-periodic.md` | Progress report at phase transitions, branch triggers, and task completions. |
+| `report-periodic.md` | Progress report at phase transitions, branch triggers, scheduled times, task completions, and a blocked close. |
 | `report-immediate.md` | Immediate report when a stated condition occurs and a decision is needed. |
 | `report-after-action.md` | After-action note for decisions accumulated into the completion report. |
 | `report-debrief.md` | Completion report posted at PR creation. |
