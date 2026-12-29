@@ -36,7 +36,7 @@ Templates live in `templates/` and are referenced by skills as `${CLAUDE_PLUGIN_
 | `strategy.md` | Release plan for the largest efforts. |
 | `campaign.md` | Campaign plan for multi-PR work. |
 | `opord.md` | Work instruction for a single PR or one DP. |
-| `verbal-order.md` | Five-sentence verbal order for small work, as an issue comment. |
+| `verbal-order.md` | Five-sentence verbal order for small work, as one entry in the work record. |
 | `frago.md` | Change directive, recorded as an appendix entry of a work instruction. |
 | `delegation.md` | Default delegation rules: what an executor decides alone, reports after, or clears first. |
 
@@ -70,7 +70,8 @@ The plugin never names a host project or invokes host scripts. What it needs fro
 | --- | --- |
 | [Writing norms](docs/extension-points.md#writing-norms) | The host owns its wording and file conventions. Without them, the reviewer's judgment applies. |
 | [Extension points](docs/extension-points.md#extension-points) | Skills declare three events (`skill-end`, `progress-updated`, `report-posted`). The host may attach hooks; unattached events do nothing. |
-| [Report posting](docs/extension-points.md#report-posting) | Reports go out through a channel that notifies the user. The default is a plain issue comment. |
+| [Work record](docs/extension-points.md#work-record) | Plans, reports, and the user's answers are recorded in an issue tracker, or in a local record file for work that has no issue. |
+| [Report posting](docs/extension-points.md#report-posting) | Reports go out through a channel that notifies the user. The default is a plain entry in the work record. |
 | [Runtime environment](docs/extension-points.md#runtime-environment) | Only `control-brief` needs session-to-session messaging. Other skills run without it. |
 | [Visual check](docs/extension-points.md#visual-check) | A plan that changes a screen appearance gets a visual confirmation before approval, by host-supplied means. Without a means, the step is skipped. |
 | [Workflow skills](docs/extension-points.md#workflow-skills) | Planning skills reference host-provided intake, execution, issue-conventions, pr, and (optionally) orchestration skills. Each has a fallback when absent. |

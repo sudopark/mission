@@ -1,6 +1,6 @@
 # Change Directive (FRAGO) — work instruction appendix D entry
 
-Posting: every issuance is recorded in full as an issue comment (history layer — no mention). It goes together with accumulating appendix D, updating the `Key:` line, reassembling the mirror, and syncing the progress state (opord skill §6)
+Posting: every issuance is recorded in full as an issue comment, or an entry in the local record for work with no issue (history layer — no mention). It goes together with accumulating appendix D, updating the `Key:` line, reassembling the mirror, and syncing the progress state (opord skill §6)
 
 ```
 FRAGO-<n>     Issued by: agent | user   Time:   Approval: prior | after the fact

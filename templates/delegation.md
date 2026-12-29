@@ -2,6 +2,16 @@
 
 **The executor reads this whole file before the first task.** A work instruction points here from its section 3; a session that dispatches a subagent passes the text of this file and of every format the executor writes in (`frago.md` and the start, immediate, progress, and completion reports: `report-backbrief.md`, `report-immediate.md`, `report-periodic.md`, `report-debrief.md`) along with the work instruction.
 
+"The issue" below is the work record named on the work instruction's `Record:` line. When that line says `issue`, entries are issue comments and the mirror is the issue body. When it says `local`, the work has no issue, and the plan, progress, and record files are the ones at the path on that line — in the main worktree, not a copy in the executor's own worktree:
+
+- "post" and "comment" mean an entry appended to `record.md` there (a dated heading, full text beneath, also shown in the response);
+- "read the comments" means read the entries added since the last read, and an answer the user gives in the session is appended as an entry by the session that receives it;
+- "the operations directory" is the parent of that path, so patch files and a campaign's progress file are written there too, never in the executor's own worktree;
+- a dispatched executor lists the entries it appended when it returns, since its response reaches the dispatcher and not the user;
+- the mirror duties are skipped.
+
+Under either, a notice to another work item goes to that item's own record: a comment on its issue if it has one, otherwise an entry in its `record.md` (its directory under the main worktree's operations directory).
+
 campaign.md item 15 and work instruction section 3 inherit this table. Narrowing it is the author's call. A work instruction may also widen it — a prior-approval matter granted in advance, for a run the user will be away from. That is the user's call, and each grant is listed in item 1 of the approval summary. A grant does not override a narrowing the parent plan made unless item 1 names it as doing so. Adjustments after measuring actual use are made by revising this file.
 
 ## Decision authority table
