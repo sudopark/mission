@@ -4,7 +4,7 @@ Posting: every issuance is recorded in full as an issue comment (history layer â
 
 ```
 FRAGO-<n>     Issued by: agent | user   Time:   Approval: prior | after the fact
-Reason:      contingency <X> / assumption A-<n> collapsed / immediate report <FFIR-n> / plan gap / adjacent-DP encroachment notice received
+Reason:      assumption A-<n> collapsed / decision point D-<n> / plan gap / adjacent-DP encroachment notice received
 Items changed: section 2 K-<n> / T-<n> / appendix B commit <n>
 Change:      before â†’ after
 Unchanged:   everything else

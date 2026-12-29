@@ -28,7 +28,7 @@ Campaign plan — #<parent issue> <name>        Author: user   Revision: no. N (
    Flowchart — grid, sequence, and branches as a mermaid flowchart: phase = subgraph, DP = node (LOE noted), predecessor = solid edge, branch = dashed edge labeled with the decision point. The tables are the source of truth — the flowchart is derived and regenerated whenever the plan is revised
 9. DP list | DP | LOE | Phase | Content | Predecessor DP | Owned scope (modules/files) | Size S/M |
 10. Decision points and branches | ID | Coordinate (`LOE-n · <phase>` — `standing` if it is a standing condition) | Information for judgment PIR/FFIR | Decision | Deadline (condition) | Default if undecided |
-    branch | Triggering decision point | Content (up to DP rearrangement, substitution, or scope reduction — task-level contingencies belong to the work instruction) | Decision maker |
+    branch | Triggering decision point | Content (up to DP rearrangement, substitution, or scope reduction — task-level decision points belong to the work instruction) | Decision maker |
 11. Assumptions | ID | Assumption | How to validate (which DP or check confirms it early) | Validation result (unverified / confirmed / broken + evidence) | If broken (decision point or branch ID — escalate to re-review if none) |
 12. Risks | Risk | Affected LOE | Accept / mitigate / avoid (branch ID allowed) | Rationale |
     Handling limit — the point where "past here, stop starting new work and digest what is in flight" + the indicator (PRs awaiting review, approval throughput, branch divergence, etc.)
@@ -50,4 +50,4 @@ Campaign plan — #<parent issue> <name>        Author: user   Revision: no. N (
 - Item 9 is the definition (edit this file only when the plan changes); item 18 is state — update it freely in the progress file at every start, PR creation, completion report, and merge. Issue body = this file in full + the `<!-- progress -->` block
 - The coordinates and validation results in items 10 and 11 determine where decision-point nodes sit on the status board grid and the color of assumption chips — leave a coordinate empty and that decision point drops to a line outside the grid
 - Split a DP until it is "one PR, finished within days". If it will not split, that DP is a subordinate campaign
-- Size M does not produce this document — put items 0, 2, 4, 11, 15, 16, 17 in work instruction 1-c, one line each
+- Size M does not produce this document — its purpose and end state go in the work instruction's ■ Core, assumptions in 1-b, and delegation and limits in section 3

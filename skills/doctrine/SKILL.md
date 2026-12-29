@@ -1,13 +1,13 @@
 ---
 name: doctrine
-description: Use when a decision has no rule or precedent to stand on — at a point in implementation or planning where it is unclear what concretely to do and no precedent can be found, ask the user to create or reinforce an execution rule (doctrine) and settle the answer as a rule. Triggers on the host execution skill's gap-report loop having reported and stopped, on opord or campaign implied-task derivation finding no governing doctrine, and on user directives like "pin this down as a rule". Does NOT trigger on a clause that exists but was not found (confirmation step 2 filters it out), a one-off judgment that will not recur, maintenance of skill or harness md files, or cases where cause and remedy are already settled and only application remains (the execution skill).
+description: Use when a decision has no rule or precedent to stand on — at a point in implementation or planning where it is unclear what concretely to do and no precedent can be found, ask the user to create or reinforce an execution rule (doctrine) and settle the answer as a rule. Triggers on the host execution skill's gap-report loop having reported a rules gap (the affected task parked, or the run stopped), on opord or campaign implied-task derivation finding no governing doctrine, and on user directives like "pin this down as a rule". Does NOT trigger on a clause that exists but was not found (confirmation step 2 filters it out), a one-off judgment that will not recur, maintenance of skill or harness md files, or cases where cause and remedy are already settled and only application remains (the execution skill).
 ---
 
 # Doctrine — Requiring a Rule
 
 **If the planning skills are the harness of the planning phase, the host's rules directory (default `.claude/rules/`) is the doctrine consulted during execution.** When no doctrine exists and a decision has nowhere to stand, this skill does not fill the hole with a guess. It **requires the user to build the doctrine and settles the answer as a rule.**
 
-The host's execution skill has a gap-report loop that reports a rules gap and stops. The user's answer lets implementation continue, but nothing turns that answer into a rule. This skill is that endpoint.
+The host's execution skill has a gap-report loop that reports a rules gap and parks the affected task (or stops, when nothing else can proceed). The user's answer lets that task continue, but nothing turns that answer into a rule. This skill is that endpoint.
 
 This skill expects the gap-report loop as its entry signal. It is provided by the host project's execution skill (a later stage of this plugin ships a default). The immediate-report template is `${CLAUDE_PLUGIN_ROOT}/templates/report-immediate.md`.
 
@@ -15,8 +15,8 @@ This skill expects the gap-report loop as its entry signal. It is provided by th
 
 All three paths run the same procedure (§2–§5).
 
-- **Gap during execution** — the point where the host execution skill's gap-report loop reported and stopped. Continue implementation immediately on the user's answer; doctrine runs §2–§5 alongside it. Landing the rule is not a precondition for resuming implementation (§5 sets the apply timing).
-- **Planning-phase doctrine check** — opord §3-4 / campaign §2-1 **implied-task derivation** (not stated, but pulled in by the host's rules and architecture) finds no governing doctrine. **Do not stop the plan** — carry the request in the planning skill's question round, and if it is not settled there, pin it as an assumption and issue the draft (opord 1-d). If the doctrine is so thin that not one implied task can be derived, report that first — the plan would spin in place.
+- **Gap during execution** — the point where the host execution skill's gap-report loop reported and parked the affected task (`${CLAUDE_PLUGIN_ROOT}/templates/delegation.md` § Parking), or stopped if nothing else could proceed. Continue that task immediately on the user's answer; doctrine runs §2–§5 alongside it. Landing the rule is not a precondition for resuming implementation (§5 sets the apply timing).
+- **Planning-phase doctrine check** — opord §3-4 / campaign §2-1 **implied-task derivation** (not stated, but pulled in by the host's rules and architecture) finds no governing doctrine. **Do not stop the plan** — carry the request in the planning skill's question round, and if it is not settled there, pin it as an assumption and issue the draft (opord 1-b, marked `unasked`). If the doctrine is so thin that not one implied task can be derived, report that first — the plan would spin in place.
 - **Direct user invocation** — a directive like "pin this down as a rule". Confirmation (§2) still applies in full.
 
 ## 2. Gap confirmation — the gate before requesting
