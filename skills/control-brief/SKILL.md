@@ -5,7 +5,7 @@ description: Use when the controlling session must (re)announce the reporting ga
 
 # Control Brief — Conveying the Reporting Chain to Subordinate Sessions
 
-> **Runtime requirement.** This skill needs an environment with session-to-session messaging: a way to look up another session's address (the session directory) and one reserved name for the controlling session. See contract 4, "Runtime environment", in `docs/extension-points.md`. Everything below refers to these abstractly: "the session directory" for the lookup, "the reserved name" for the name the messaging layer treats as the sender itself. Which tool provides them, and which name is reserved, is the host's and the runtime's to say. A host without this capability can still use every other skill in the plugin.
+> **Runtime requirement.** This skill needs an environment with session-to-session messaging: a way to look up another session's address (the session directory) and one reserved name for the controlling session. See "Runtime environment" in `docs/extension-points.md`. Everything below refers to these abstractly: "the session directory" for the lookup, "the reserved name" for the name the messaging layer treats as the sender itself. Which tool provides them, and which name is reserved, is the host's and the runtime's to say. A host without this capability can still use every other skill in the plugin.
 
 **The control gates are only a promise; nothing mechanical enforces them.** If a subordinate session does not stop by, the gate is simply passed. This skill announces the gates again and, when needed, attaches directives to the same message. One incident of each kind: a PR merged with no review, and a campaign-plan revision approved with no plan-review.
 

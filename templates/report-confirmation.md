@@ -1,6 +1,6 @@
 # Approval Request — shown with a plan draft; for a work instruction, also the post before approval
 
-Posting (work instruction — a campaign or release plan follows the campaign skill's posting rule): Post as an issue comment through the host's notification channel (`report-posted` extension point; default: a plain issue comment) — awaiting approval
+Posting (work instruction — a campaign or release plan follows the campaign skill's posting rule): Post as an issue comment through the host's notification channel (`report-posted` extension point; default: a plain issue comment, or an entry in the local record for work with no issue) — awaiting approval
 
 ```
 ■ Approval summary

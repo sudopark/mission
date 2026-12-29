@@ -87,7 +87,7 @@ Write the clause as a **decidable sentence**. "Handle appropriately" is not doct
 
 **Apply timing — follow what the user chose.** The three options were already collected in §4-5: separate commit now / separate cycle after the current work / accumulate as an issue. It depends on the work's circumstances (size of the original work, PR boundary, size of the rule change), so the session does not decide for itself, and does not commit on its own just because the rule md is written.
 
-If the user chooses anything but applying now, **leave a record on the spot** — the §2 confirmation evidence, the §4 options, and the user's chosen answer, as a comment on the original work's issue or as a follow-up issue (same form as the execution skill's plan-gap loop). Do not use the host's harness-improvement backlog, if it has one — its intake is typically reserved for usage-triage signals, and mixing in a different kind of item pollutes triage. Only deferring with nothing written anywhere is forbidden. The invariant is not losing it.
+If the user chooses anything but applying now, **leave a record on the spot** — the §2 confirmation evidence, the §4 options, and the user's chosen answer, as a comment on the original work's issue or as a follow-up issue (same form as the execution skill's plan-gap loop); for work with no issue, as an entry in its local record (`docs/extension-points.md` § Work record). Do not use the host's harness-improvement backlog, if it has one — its intake is typically reserved for usage-triage signals, and mixing in a different kind of item pollutes triage. Only deferring with nothing written anywhere is forbidden. The invariant is not losing it.
 
 ## 6. Red Flags
 

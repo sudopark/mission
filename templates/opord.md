@@ -3,7 +3,8 @@
 > Terms — DP: unit of work (one work instruction = one PR) · LOE: work line (owns one aspect of the end state) · FRAGO: change directive
 
 ```
-Work instruction — #<issue> <name>       Draft: agent   Approval: user   Date:
+Work instruction — #<issue, or the work id where there is no issue> <name>
+Record: <`issue <id>` | `local — <absolute path of this work's directory under the main worktree's operations directory>`>       Draft: agent   Approval: user   Date:
 Parent: campaign.md #<n> / LOE-<x> / phase <y> / DP-<x.y> / predecessor DP     (for M: "standalone")
 
 ■ Core — "why, what, and how" must stand here without reading the full text
@@ -47,7 +48,7 @@ Appendix D. Accumulated change directives
 No appendix E — progress (order status, the `Key:` line, the `Next:` line, per-task status, commit shas, parked tasks, reports) lives in <operations dir>/<issue>/progress.md, mirrored into the `<!-- progress -->` block of the issue body
 ```
 
-- **An item with nothing to say is deleted, not filled with "none".** ■ Core, ■ Status, the decision-points table, the parking-rules line, and the section-5 absence line always appear — their absence would be read as a skipped check
+- **An item with nothing to say is deleted, not filled with "none".** The `Record:` line, ■ Core, ■ Status, the decision-points table, the parking-rules line, and the section-5 absence line always appear — their absence would be read as a skipped check
 - **Keep each table cell within three lines (about 200 characters).** If it runs over, it is carrying several decisions or change history — keep only what is currently settled and move the history to appendix D
 - **Do not cite change directive numbers in the body.** The body states only what is settled now; appendix D alone records what changed and why — the reading load does not grow as changes accumulate
 - **Do not restate.** A fact, limit, or decision is written in one place; other places point to it. The parent's purpose and end-state prose is not quoted — the `Parent:` line and ■ Core's `Why` carry it. What the parent binds this work to is not prose and is carried over: interface contracts and standing constraints go into section-3 limits, a delegation narrowing into section-3 delegation, standing report conditions into decision-point rows

@@ -1,6 +1,6 @@
 # Completion Report (Debrief) — at PR creation
 
-Posting: full text as an issue comment through the host's notification channel (`report-posted` extension point; default: a plain issue comment) — awaiting review
+Posting: full text as an issue comment through the host's notification channel (`report-posted` extension point; default: a plain issue comment, or an entry in the local record for work with no issue) — awaiting review
 
 ```
 Completion report — #<issue> DP-<x.y>     Author: executor   Date:
